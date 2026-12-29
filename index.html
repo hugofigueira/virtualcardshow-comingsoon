@@ -115,8 +115,8 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .ato{position:relative;height:calc(var(--n,2.4)*100vh);height:calc(var(--n,2.4)*100svh)}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
 /* uma só luz atrás de todas as cenas: muda de cor e de sítio, por isso não há cortes entre elas */
-#apresentacao{position:relative;background:var(--bg)}
-.fundo-luz{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;pointer-events:none}
+#apresentacao{position:relative}
+.fundo-luz{position:fixed;z-index:-1;left:0;right:0;top:0;height:100vh;height:100lvh;overflow:hidden;pointer-events:none}
 .fundo-luz i{position:absolute;left:-65vw;top:-65vh;width:130vw;height:130vh;opacity:0;will-change:transform,opacity;
  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 34%,transparent) 18%,color-mix(in srgb,var(--c) 20%,transparent) 40%,color-mix(in srgb,var(--c) 8%,transparent) 64%,color-mix(in srgb,var(--c) 2%,transparent) 84%,transparent)}
 /* nestas cenas as cartas passam por cima da cena vizinha em vez de serem cortadas */
@@ -716,16 +716,19 @@ const cenas=qq('[data-c]').map(sec=>{const n=sec.dataset.c,f=CENAS[n](q('.obj',s
 const carrega=c=>{c.pronta=true;for(const e of qq('[data-i]',c.sec)){const n=e.dataset.i;e.style.backgroundImage=`url(${n[1]==='/'?arq(n):img(n)})`}};
 let alt=0;const poses=()=>{mede();alt=innerHeight;for(const c of cenas){const r=c.sec.getBoundingClientRect();c.t=r.top+scrollY;c.h=r.height}};
 const luzes=qq('.fundo-luz i'),sitio=c=>{const n=c.n;return M?[.5,['bolso','cat','fim','planos'].includes(n)?.5:.67]:[c.sec.classList.contains('meio')||n==='planos'?.5:n==='slabs'?.74:.71,.5]};
-const abre=q('.abre main'),cena=q('.cena'),txt=q('.abre .txt'),pe=q('.abre .pe'),ver=q('.ver'),logo=q('.abre .logo');
+const abre=q('.abre main'),cena=q('.cena'),txt=q('.abre .txt'),pe=q('.abre .pe'),ver=q('.ver'),logo=q('.abre .logo'),veu=q('.abre .veu'),luzA=q('.abre .luz');
 let y=scrollY,vel=0,anda=false,ult=0;
 function passo(t){const dt=Math.min(50,t-ult||16);ult=t;const a=scrollY,ant=y;y=ESTATICO?a:y+(a-y)*(1-Math.exp(-dt/85));if(Math.abs(a-y)<.4)y=a;vel+=(lim((y-ant)/dt/3,-1,1)-vel)*(1-Math.exp(-dt/120));if(Math.abs(vel)<.002)vel=0;
  // o ecrã de abertura avança para dentro da sala e apaga-se
- if(y<alt*1.4&&!ESTATICO){const v=lim(y/(alt*.85)),s=s1(v);cena.style.transform=`scale(${1+s*1.5})`;cena.style.opacity=1-tr(v,.45,1);logo.style.opacity=1-tr(v,.1,.45);txt.style.transform=`translateY(${-s*alt*(M?.05:.16)}px)`;txt.style.opacity=pe.style.opacity=ver.style.opacity=1-tr(v,.1,.6);pe.style.visibility=ver.style.visibility=v>.6?'hidden':''}
+ if(y<alt*1.4&&!ESTATICO){const v=lim(y/(alt*.5)),s=s1(v);cena.style.transform=`scale(${1+s*1.5})`;cena.style.opacity=veu.style.opacity=1-tr(v,.35,.97);luzA.style.opacity=1-tr(v,.05,.9);logo.style.opacity=1-tr(v,.1,.45);txt.style.transform=`translateY(${-s*alt*(M?.05:.16)}px)`;txt.style.opacity=pe.style.opacity=ver.style.opacity=1-tr(v,.1,.6);pe.style.visibility=ver.style.visibility=v>.6?'hidden':''}
  for(const c of cenas){const d=c.t-y;if(d>alt*2.2||d+c.h<-alt*.6)continue;if(!c.pronta)carrega(c);if(d>alt*1.05&&c.ja)continue;c.ja=true;
   if(!c.preso){c.f();continue}
   let p=lim(-d/Math.max(1,c.h-alt)),e=lim(1-d/alt);if(ESTATICO){const r=REPOUSO[c.n];e=1;p=r[Math.min(r.length-1,Math.round(-d/alt)<0?0:Math.round(-d/alt))]}c.f(p,e,vel)}
  // luz de fundo: cada cena puxa por ela na medida do que ocupa no ecrã
- {const f=[0,0,0,0];let X=0,Y=0,S=0;for(const c of cenas){const w=s1(lim((Math.min(alt,c.t-y+c.h)-Math.max(0,c.t-y))/alt));if(!w)continue;const[a,b]=sitio(c);f[c.sec.dataset.g||0]+=w*(c.n==='planos'?.6:1);X+=a*w;Y+=b*w;S+=w}
+ {const f=[0,0,0,0];let X=0,Y=0,S=0;
+  // o ecrã de abertura também conta, para a luz dele continuar na primeira cena
+  if(y<alt*1.5&&!ESTATICO){const w=s1(lim(1.5-y/alt)),u=tr(y,alt*.02,alt*.42);X=(M?.5:.71)*w;Y=(M?.6:.49)*w;S=w;f[0]=w*u*1.25}
+for(const c of cenas){const w=s1(lim((Math.min(alt,c.t-y+c.h)-Math.max(0,c.t-y))/alt));if(!w)continue;const[a,b]=sitio(c);f[c.sec.dataset.g||0]+=w*(c.n==='planos'?.6:1);X+=a*w;Y+=b*w;S+=w}
   if(S)luzes.forEach((l,i)=>{l.style.opacity=f[i]/Math.max(1,S);l.style.transform=`translate3d(${X/S*innerWidth}px,${Y/S*alt}px,0)`})}
  if(y!==a||vel)requestAnimationFrame(passo);else anda=false}
 const acorda=()=>{if(!anda){anda=true;ult=performance.now();requestAnimationFrame(passo)}};
