@@ -120,7 +120,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .fundo-luz i{position:absolute;left:-65vw;top:-65vh;width:130vw;height:130vh;opacity:0;will-change:transform,opacity;
  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 34%,transparent) 18%,color-mix(in srgb,var(--c) 20%,transparent) 40%,color-mix(in srgb,var(--c) 8%,transparent) 64%,color-mix(in srgb,var(--c) 2%,transparent) 84%,transparent)}
 /* nestas cenas as cartas passam por cima da cena vizinha em vez de serem cortadas */
-@supports(overflow:clip){.bolso .palco,.modo .palco,.chat .palco,.fim .palco{overflow-x:clip;overflow-y:visible}}
+@supports(overflow:clip){.bolso .palco,.modo .palco,.chat .palco,.fim .palco,.palco.solta{overflow-x:clip;overflow-y:visible}}
 .ato{--ox:71%;--oy:50%}
 .meio{--ox:50%}
 .obj{position:absolute;left:var(--ox);top:var(--oy);width:0;height:0;perspective:calc(var(--k)*1500);z-index:0}
@@ -702,7 +702,7 @@ planos(o,sec){const g=qq('.lq',sec).map(l=>l.dataset.l.split(' ').map(n=>carta(l
 
 /* a credencial cai e balança com a velocidade do scroll */
 dez(o){const c=cria(o,'cred','<s></s><s></s><div><div class="fx"></div><div class="cp"><div>Mesa<b>M1</b></div><div><i>T</i>Porto</div></div></div>');
- return(p,e,v)=>poe(c,{o:M?tr(e*.7+p,.58,.72):1,y:mix(M?-190:-760,M?-40:-20,fora(M?tr(e*.7+p,.58,.95,t=>t):tr(e*.7+p,.3,.85,t=>t))),r:-3+Math.sin(p*13)*8*(1-tr(p,.15,.9))+v*7,s:M?.92:1.1})},
+ return(p,e,v)=>poe(c,{o:M?tr(e*.7+p,.58,.72):tr(e*.7+p,.67,.72),y:mix(M?-190:-760,M?-40:-20,fora(tr(e*.7+p,M?.58:.67,M?.95:.98,t=>t))),r:-3+Math.sin(p*13)*8*(1-tr(p,.15,.9))+v*7,s:M?.92:1.1})},
 
 /* as cartas do início voltam a sair do telemóvel, agora de trás de 2027 */
 fim(o){const L=[['jp_M2_110',-560,-215,-13],['en_me06_138',555,-225,12],['en_svp_85',-530,225,9],['en_sv08.5_161',545,235,-9],['cn_CSM2aC_153',-300,-385,-8],['en_me04_116',285,-390,7],['en_sv08.5_156',-290,440,-7],['jp_M1S_88',310,430,8]],Lm=[[-190,-490,-11],[200,-500,10],[-215,440,9],[215,450,-9],[0,-560,-3],[300,-300,8],[-300,-285,-8],[0,565,5]],cs=L.map(l=>carta(o,l[0],230));
@@ -712,7 +712,7 @@ fim(o){const L=[['jp_M2_110',-560,-215,-13],['en_me06_138',555,-225,12],['en_svp
 // posição de repouso de cada cena, para quem pede menos movimento
 const REPOUSO={bolso:[1],sala2:[.55],zero:[1],passos:[.28,.58,.86],modo:[.1,.6],cat:[1],slabs:[1],criar:[0,.5,1],chat:[1],alerta:[1],lista:[1],conf:[1],dealer:[.55],dez:[1],fim:[1]};
 mede();
-const cenas=qq('[data-c]').map(sec=>{const n=sec.dataset.c,f=CENAS[n](q('.obj',sec),sec);if(ESTATICO&&REPOUSO[n])sec.style.setProperty('--n',REPOUSO[n].length);return{sec,n,f,preso:sec.classList.contains('ato'),pronta:false}});
+const cenas=qq('[data-c]').map(sec=>{const n=sec.dataset.c,f=CENAS[n](q('.obj',sec),sec);if(ESTATICO&&REPOUSO[n])sec.style.setProperty('--n',REPOUSO[n].length);return{sec,n,f,palco:q('.palco',sec),preso:sec.classList.contains('ato'),pronta:false}});
 const carrega=c=>{c.pronta=true;for(const e of qq('[data-i]',c.sec)){const n=e.dataset.i;e.style.backgroundImage=`url(${n[1]==='/'?arq(n):img(n)})`}};
 let alt=0;const poses=()=>{mede();alt=innerHeight;for(const c of cenas){const r=c.sec.getBoundingClientRect();c.t=r.top+scrollY;c.h=r.height}};
 const luzes=qq('.fundo-luz i'),sitio=c=>{const n=c.n;return M?[.5,['bolso','cat','fim','planos'].includes(n)?.5:.67]:[c.sec.classList.contains('meio')||n==='planos'?.5:n==='slabs'?.74:.71,.5]};
@@ -723,7 +723,7 @@ function passo(t){const dt=Math.min(50,t-ult||16);ult=t;const a=scrollY,ant=y;y=
  if(y<alt*1.4&&!ESTATICO){const v=lim(y/(alt*.5)),s=s1(v);cena.style.transform=`scale(${1+s*1.5})`;cena.style.opacity=veu.style.opacity=1-tr(v,.35,.97);luzA.style.opacity=1-tr(v,.05,.9);logo.style.opacity=1-tr(v,.1,.45);txt.style.transform=`translateY(${-s*alt*(M?.05:.16)}px)`;txt.style.opacity=pe.style.opacity=ver.style.opacity=1-tr(v,.1,.6);pe.style.visibility=ver.style.visibility=v>.6?'hidden':''}
  for(const c of cenas){const d=c.t-y;if(d>alt*2.2||d+c.h<-alt*.6)continue;if(!c.pronta)carrega(c);if(d>alt*1.05&&c.ja)continue;c.ja=true;
   if(!c.preso){c.f();continue}
-  let p=lim(-d/Math.max(1,c.h-alt)),e=lim(1-d/alt);if(ESTATICO){const r=REPOUSO[c.n];e=1;p=r[Math.min(r.length-1,Math.round(-d/alt)<0?0:Math.round(-d/alt))]}c.f(p,e,vel)}
+  let p=lim(-d/Math.max(1,c.h-alt)),e=lim(1-d/alt);if(ESTATICO){const r=REPOUSO[c.n];e=1;p=r[Math.min(r.length-1,Math.round(-d/alt)<0?0:Math.round(-d/alt))]}c.palco.classList.toggle('solta',e>=1);c.f(p,e,vel)}
  // luz de fundo: cada cena puxa por ela na medida do que ocupa no ecrã
  {const f=[0,0,0,0];let X=0,Y=0,S=0;
   // o ecrã de abertura também conta, para a luz dele continuar na primeira cena
