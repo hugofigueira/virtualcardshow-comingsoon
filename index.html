@@ -113,8 +113,14 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .ver svg{width:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:desce 1.8s ease-in-out infinite}
 @keyframes desce{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 .ato{position:relative;height:calc(var(--n,2.4)*100vh);height:calc(var(--n,2.4)*100svh)}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse 46% 44% at var(--ox) var(--oy),color-mix(in srgb,var(--a,#6C5CFF) 44%,transparent),transparent),var(--bg)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+/* uma só luz atrás de todas as cenas: muda de cor e de sítio, por isso não há cortes entre elas */
+#apresentacao{position:relative;background:var(--bg)}
+.fundo-luz{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;pointer-events:none}
+.fundo-luz i{position:absolute;left:-65vw;top:-65vh;width:130vw;height:130vh;opacity:0;will-change:transform,opacity;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 42%,transparent),color-mix(in srgb,var(--c) 34%,transparent) 18%,color-mix(in srgb,var(--c) 20%,transparent) 40%,color-mix(in srgb,var(--c) 8%,transparent) 64%,color-mix(in srgb,var(--c) 2%,transparent) 84%,transparent)}
+/* nestas cenas as cartas passam por cima da cena vizinha em vez de serem cortadas */
+@supports(overflow:clip){.bolso .palco,.modo .palco,.chat .palco,.fim .palco{overflow-x:clip;overflow-y:visible}}
 .ato{--ox:71%;--oy:50%}
 .meio{--ox:50%}
 .obj{position:absolute;left:var(--ox);top:var(--oy);width:0;height:0;perspective:calc(var(--k)*1500);z-index:0}
@@ -168,20 +174,20 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .bal.eu{background:var(--lime);border-bottom-left-radius:calc(var(--k)*24);border-bottom-right-radius:calc(var(--k)*6)}
 
 /* mesa ON/OFF */
-.modo .palco{background:var(--bg)!important}
 [data-c=slabs]{--ox:74%}
 .modo .lima{position:absolute;inset:0;background:var(--lime);clip-path:circle(0 at 50% 56%);transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
-.modo .on .lima{clip-path:circle(120vmax at 50% 56%)}
+.modo .lu .lima{clip-path:circle(120vmax at 50% 56%)}
 .modo .dito{transition:color .4s .1s}.modo .dito p{color:inherit;transition:none}
-.modo .on .dito{color:var(--bg)}
+.modo .lu .dito{color:var(--bg)}
 .botao{position:absolute;z-index:3;left:50%;top:56%;width:calc(var(--k)*300);height:calc(var(--k)*132);transform:translate(-50%,-50%);border:0;border-radius:99vw;cursor:pointer;background:#34318a;color:#fff;font:700 calc(var(--k)*62)/1 Grotesk,sans-serif;letter-spacing:-.03em;transition:background .4s;-webkit-tap-highlight-color:transparent;padding:0}
 .botao i{position:absolute;left:calc(var(--k)*13);top:calc(var(--k)*13);width:calc(var(--k)*106);height:calc(var(--k)*106);border-radius:50%;background:#fff;transition:transform .5s cubic-bezier(.4,0,.1,1),background .4s}
 .botao span{position:absolute;top:0;bottom:0;display:flex;align-items:center;transition:opacity .3s}
 .botao .of{right:calc(var(--k)*34)}.botao .li{left:calc(var(--k)*42);opacity:0}
-.on .botao{background:var(--bg)}.on .botao i{transform:translateX(calc(var(--k)*168));background:var(--lime)}
+.on .botao{background:var(--lime);color:var(--bg)}.on .botao i{transform:translateX(calc(var(--k)*168));background:var(--bg)}
+.lu .botao{background:var(--bg);color:#fff}.lu .botao i{background:var(--lime)}
 .on .botao .of{opacity:0}.on .botao .li{opacity:1}
 .modo .estado{position:absolute;z-index:3;left:0;right:0;top:calc(56% + var(--k)*84);text-align:center;font-weight:600;font-size:clamp(15px,calc(var(--k)*21),34px);transition:color .4s}
-.modo .on .estado{color:var(--bg)}
+.modo .lu .estado{color:var(--bg)}
 .modo .obj{top:calc(100% - var(--k)*60)}
 .vira{transform-style:preserve-3d}
 .vira .c,.vira .v{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s calc(var(--i)*70ms) cubic-bezier(.4,0,.2,1)}
@@ -191,7 +197,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .on .vira .c{transform:none}.on .vira .v{transform:rotateY(-180deg)}
 
 /* catálogo */
-.cat .palco{background:var(--bg)!important}
+.cat .palco{-webkit-mask:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
 .muro{transform-style:flat}
 .col{position:absolute;will-change:transform}
 .col .c{position:relative;display:block;margin:0 0 calc(var(--k)*18);transition:opacity .4s;box-shadow:none}
@@ -256,7 +262,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .conf .dito{width:min(43vw,calc(var(--k)*660))}
 
 /* planos */
-.solto{position:relative;padding:clamp(90px,16svh,190px) max(6vw,24px);background:var(--bg)}
+.solto{position:relative;padding:clamp(90px,16svh,190px) max(6vw,24px)}
 .solto h2{max-width:none}
 .pls{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--k)*26);margin-top:calc(var(--k)*150)}
 .pl{position:relative;border-radius:clamp(24px,calc(var(--k)*32),52px);background:var(--c);color:var(--bg);padding:calc(var(--k)*150) clamp(22px,calc(var(--k)*34),56px) clamp(24px,calc(var(--k)*36),60px)}
@@ -292,7 +298,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  :root{--k:min(calc(100vw/600),calc(100svh/1180))}
  .ver{right:18px;bottom:max(12px,env(safe-area-inset-bottom))}.ver span{display:none}
  .ato,.meio,[data-c=slabs]{--ox:50%;--oy:67%}
- .palco{background:radial-gradient(ellipse 92% 40% at var(--ox) var(--oy),color-mix(in srgb,var(--a,#6C5CFF) 40%,transparent),transparent),var(--bg)}
+ .fundo-luz i{left:-115vw;top:-52vh;width:230vw;height:104vh}
  .cred s{height:calc(var(--k)*330);-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
  .dito,.meio .dito,.conf .dito{left:50%;top:9svh;transform:translateX(-50%);width:min(88vw,34em);text-align:center}
  .dito h2,.solto h2{font-size:clamp(30px,min(10.4vw,6svh),76px)}
@@ -369,10 +375,11 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <a class="ver" href="#apresentacao"><span>Ver como funciona</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></i></a>
 </main></div>
 <div id="apresentacao">
+<div class="fundo-luz" aria-hidden="true"><i style="--c:#6C5CFF"></i><i style="--c:#38E8FF"></i><i style="--c:#FF4FD8"></i><i style="--c:#FFC857"></i></div>
 <section class="ato meio bolso" data-c="bolso" style="--n:3.4"><div class="palco">
  <div class="dito"><h2>O cardshow que cabe no teu bolso.</h2></div><div class="obj" aria-hidden="true"></div></div></section>
 
-<section class="ato meio sala2" data-c="sala2" style="--n:2.6;--a:#38E8FF"><div class="palco">
+<section class="ato meio sala2" data-c="sala2" style="--n:2.6" data-g="1"><div class="palco">
  <div class="dito"><h2>Uma sala portuguesa, aberta todos os dias.</h2><p>Cada vendedor tem a sua mesa. Quem procura uma carta vê quem a tem e fala diretamente com essa pessoa.</p></div>
  <div class="obj" aria-hidden="true"></div><p class="ex">Imagem com dados de exemplo</p></div></section>
 
@@ -380,7 +387,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <div class="dito"><h2><b>0%</b> <span>de comissão.</span></h2><p>Combinas o pagamento e a entrega com o comprador. O site não cobra nada pela venda, nem a ti nem a ele.</p></div>
  <div class="obj" aria-hidden="true"></div></div></section>
 
-<section class="ato passos" data-c="passos" style="--n:4.4;--a:#FF4FD8"><div class="palco">
+<section class="ato passos" data-c="passos" style="--n:4.4" data-g="2"><div class="palco">
  <div class="dito"><h2>Abre a tua mesa em 3 passos.</h2><ol>
   <li style="--c:var(--lime)"><b>1</b><h3>Cria a conta</h3><p>Nome, distrito e cidade. A tua mesa fica logo com número.</p></li>
   <li style="--c:var(--cyan)"><b>2</b><h3>Junta as cartas</h3><p>Escolhes pela imagem e dizes o estado e o preço.</p></li>
@@ -401,7 +408,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <div class="dito"><h2>As slabs também têm mesa.</h2><p>Escolhes a empresa, a nota e o número do certificado, e a carta aparece dentro da slab. PSA, BGS, CGC e outras.</p></div>
  <div class="obj" aria-hidden="true"></div><p class="ex">Imagem com dados de exemplo</p></div></section>
 
-<section class="ato criar" data-c="criar" style="--n:3.2;--a:#FF4FD8"><div class="palco"><div class="fila">
+<section class="ato criar" data-c="criar" style="--n:3.2" data-g="2"><div class="palco"><div class="fila">
  <div class="dito"><h2>Crias? Também vendes aqui.</h2><p>Binders, porta-chaves, impressões 3D. Pões a fotografia e o preço, em stock ou por encomenda, na mesma mesa das tuas cartas.</p></div>
  <article class="prod"><div><i data-i="p/binder"></i></div><h3>Binder pintado</h3><p>35€ <span style="--c:var(--gold)">Por encomenda</span></p></article>
  <article class="prod"><div><i data-i="p/resina"></i></div><h3>Porta-chaves</h3><p>8€ <span style="--c:var(--cyan)">Em stock</span></p></article>
@@ -409,7 +416,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <article class="prod"><div><i data-i="p/suporte"></i></div><h3>Suporte de carta</h3><p>10€ <span style="--c:var(--gold)">Por encomenda</span></p></article>
  </div><p class="ex">Imagem com dados de exemplo</p></div></section>
 
-<section class="ato chat" data-c="chat" style="--n:3.4;--a:#FF4FD8"><div class="palco">
+<section class="ato chat" data-c="chat" style="--n:3.4" data-g="2"><div class="palco">
  <div class="dito"><h2>Negoceia como na mesa.</h2><p>Recebes ofertas em dinheiro ou trocas, como uma carta mais 5€ pela tua. Aceitas, recusas ou fazes contraproposta e combinam a entrega.</p></div>
  <div class="obj"></div></div></section>
 
@@ -417,11 +424,11 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <div class="dito"><h2><em>Andas atrás dela?</em> <em>Nós avisamos.</em></h2><p>Dizes o preço máximo e o estado mínimo. Quando alguém puser a carta à venda, recebes um aviso.</p></div>
  <div class="obj" aria-hidden="true"></div></div></section>
 
-<section class="ato" data-c="lista" style="--n:2.8;--a:#38E8FF"><div class="palco">
+<section class="ato" data-c="lista" style="--n:2.8" data-g="1"><div class="palco">
  <div class="dito"><h2><em>Cria a lista.</em> <em>Vê quem as tem.</em></h2><p>Junta numa lista as cartas que procuras, de qualquer coleção. Mostramos-te as mesas que têm mais e avisamos quando chegarem novas.</p></div>
  <div class="obj" aria-hidden="true"></div></div></section>
 
-<section class="ato conf" data-c="conf" style="--n:2.4;--a:#FFC857"><div class="palco">
+<section class="ato conf" data-c="conf" style="--n:2.4" data-g="3"><div class="palco">
  <div class="dito"><h2>Negoceia com mais confiança.</h2><ul>
  <li style="--c:var(--lime)"><b>Avaliações</b>Quem compra avalia o vendedor.</li><li style="--c:var(--cyan)"><b>Envio à vista</b>O código CTT fica na conversa.</li><li style="--c:var(--pink)"><b>Denúncias</b>Denuncias e bloqueias no chat.</li></ul>
  <p>O site não guarda dinheiro nem garante o negócio. Se não conheces a pessoa, prefere entrega em mão.</p></div>
@@ -437,7 +444,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <article class="pl" style="--c:var(--gold)"><div class="lq" aria-hidden="true" data-l="en_swsh12.5_GG69 en_swsh11_186 jp_M6a_142 en_swsh12.5_GG70 en_swshp_262"></div><h3>Dealer</h3><strong>9,99€<small>por mês</small></strong><p>Cartas sem limite<br>Stock do Cardmarket ou Excel<br>Binders e dashboard</p></article>
  </div><p class="z">0% de comissão em todos os planos</p></section>
 
-<section class="ato dez" data-c="dez" style="--n:2.2;--a:#FF4FD8"><div class="palco">
+<section class="ato dez" data-c="dez" style="--n:2.2" data-g="2"><div class="palco">
  <div class="dito"><h2>Procuramos os primeiros 10 vendedores.</h2><p>Em cada distrito, a primeira mesa leva o nº 1. As primeiras 50 contas têm 30 dias de Vendedor grátis.</p></div>
  <div class="obj" aria-hidden="true"></div></div></section>
 
@@ -613,7 +620,7 @@ bolso(o,sec){
 sala2(o,sec){const pc=cria(o,'pc');pc.dataset.i='p/sala';const d=q('.dito',sec);
  return(p,e)=>{const t=tr(p*.8+e*.2,.12,.62),z=tr(p,.62,1);
   d.style.opacity=1-tr(p,.5,.68);
-  poe(pc,M?de({y:330,rx:58,s:.7},{x:mix(300,-300,z),y:mix(250,-120,z),s:mix(.98,1.14,z)},t):de({y:340,rx:60,s:.74},{y:mix(195,-118,z),s:mix(.86,1.0,z)},t))}},
+  poe(pc,M?de({y:330,rx:58,s:.7},{x:mix(300,-300,z),y:mix(250,-168,z),s:mix(.98,1.14,z)},t):de({y:340,rx:60,s:.74},{y:mix(195,-118,z),s:mix(.86,1.0,z)},t))}},
 
 zero(o,sec){const c=carta(o,'en_sv03.5_168',400),a=cria(o,'etq','Vendes por<b>50€</b>'),b=cria(o,'etq l','Recebes<b>0€</b>'),n=q('b',b),z=q('h2 b',sec);let u;
  return(p,e)=>{const t=tr(e,.25,1,fora);z.style.transform=`scale(${mix(M?1.6:2.1,1,t)})`;z.style.opacity=t;
@@ -634,8 +641,9 @@ passos(o,sec){const lis=qq('li',sec),t=cria(o,'tampo',Array.from({length:9},(_,i
 /* a mesa desliga-se a meio do scroll; também se liga e desliga com um toque */
 modo(o,sec){const pal=q('.palco',sec),b=q('.botao',sec),es=q('.estado',sec),ns=['jp_S10a_77','en_svp_85','jp_M7_81','en_sv08.5_156','en_me04_116','jp_SV4a_347','en_30th_150'];
  const cs=ns.map((n,i)=>{const e=cria(o,'vira',`<div class="c" data-i="${n}"></div><div class="v">${MARCA}</div>`,`--w:210;--i:${i}`);return e});let on=true,ant=true;
- const muda=v=>{on=v;pal.classList.toggle('on',v);b.setAttribute('aria-checked',v);es.textContent=v?'Cartas à vista de todos':'Cartas escondidas'};b.onclick=()=>muda(!on);
- return(p,e)=>{const v=p<.42||p>.9;if(v!==ant){ant=v;muda(v)}
+ let lu=true;const muda=v=>{on=v;pal.classList.toggle('on',v);b.setAttribute('aria-checked',v);es.textContent=v?'Cartas à vista de todos':'Cartas escondidas'};b.onclick=()=>muda(!on);
+ return(p,e)=>{const v=p<.42||p>.8;if(v!==ant){ant=v;muda(v)}
+  pal.classList.toggle('lu',on&&e>.97&&p<.96);
   cs.forEach((c,i)=>{const n=i-3;poe(c,{x:n*(M?118:182),y:Math.abs(n)**1.7*(M?11:14)+mix(260,0,fora(e))-(M?60:0),r:n*(M?6:5)+mix(0,-3,p),s:M?.9:1})})}},
 
 cat(o,sec){const m=cria(o,'muro'),n=q('h2 b',sec),b=q('.ling',sec),N=11,todas=[...CHAO,...TODAS],l=[];let x=7;for(let i=0;i<todas.length;i++)l.push(todas[(i*37+5)%todas.length]);
@@ -666,7 +674,7 @@ chat(o,sec){const c=carta(o,'jp_M2a_240',330),t=cria(o,'tel',`<div><div class="c
  const diz=async i=>{const eu=++toque;bs.forEach((b,n)=>{b.classList.toggle('sim',n===i)});r2.hidden=true;for(const[r,x,ms]of[[r1,R[i][0],0],[r2,R[i][1],700]]){await new Promise(f=>setTimeout(f,ms));if(eu!==toque)return;r.textContent=x;r.hidden=false;ESTATICO||r.animate([{transform:'translateY(14px) scale(.9)',opacity:0},{}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}};
  bs.forEach((b,i)=>b.onclick=()=>diz(i));let auto=false;
  return(p,e)=>{poe(c,de({x:M?0:-40,y:60,r:0,ry:-60,s:.8,z:-140},{x:M?-205:-168,y:M?-70:0,r:-8,ry:14,s:M?.86:.98,z:-140},tr(e*.3+p,.2,.7)));
-  poe(t,de({x:M?40:60,y:720,r:12,rx:30},{x:M?95:176,y:M?60:0,r:3,s:M?1.12:1.17},tr(e*.6+p,.3,.85,fora)));
+  poe(t,de({x:M?40:60,y:720,r:12,rx:30},{x:M?95:176,y:M?34:0,r:3,s:M?1.02:1.17},tr(e*.6+p,.3,.85,fora)));
   ms.forEach((m,i)=>{const v=tr(e*.2+p,.22+i*.15,.32+i*.15,fora);m.style.opacity=v;m.style.transform=`translateY(${(1-v)*22*k}px) scale(${mix(.86,1,v)})`});
   if(p>.72&&!auto){auto=true;toque||diz(1)}}},
 
@@ -686,15 +694,15 @@ conf(o,sec){const a=carta(o,'jp_SV11W_174',330),b=carta(o,'jp_SV11B_174',330),li
 
 /* começa em cima do gráfico das visitas e afasta-se até se ver o dashboard todo */
 dealer(o,sec){const pc=cria(o,'pc');pc.dataset.i='p/painel';const d=q('.dito',sec);
- return(p,e)=>{const t=tr(p,.02,.36),z=tr(p,.62,.92);d.style.opacity=tr(p,.24,.34)*(1-tr(p,.62,.74));
-  poe(pc,M?de({x:330,y:-60,s:1.5,ry:14},{x:mix(300,-180,z),y:mix(250,-110,z),s:mix(.9,1.1,z)},t):de({x:560,y:-150,s:2.1,ry:16,rx:6},{y:mix(195,-118,z),s:mix(.86,1,z)},t))}},
+ return(p,e)=>{const t=tr(p,.02,.36),z=tr(p,.62,.92);pc.style.opacity=tr(e,.8,1);d.style.opacity=tr(p,.24,.34)*(1-tr(p,.62,.74));
+  poe(pc,M?de({x:330,y:-60,s:1.5,ry:14},{x:mix(300,-180,z),y:mix(250,-150,z),s:mix(.9,1.1,z)},t):de({x:560,y:-150,s:2.1,ry:16,rx:6},{y:mix(195,-118,z),s:mix(.86,1,z)},t))}},
 
 planos(o,sec){const g=qq('.lq',sec).map(l=>l.dataset.l.split(' ').map(n=>carta(l,n,132)));
  return()=>g.forEach(cs=>{const r=cs[0].parentNode.getBoundingClientRect(),t=ESTATICO?1:tr(1-(r.top/innerHeight),.05,.5,fora);cs.forEach((c,i)=>{const n=i-(cs.length-1)/2;poe(c,{x:n*40*t,y:mix(150,Math.abs(n)*7,t),r:n*8*t})})})},
 
 /* a credencial cai e balança com a velocidade do scroll */
 dez(o){const c=cria(o,'cred','<s></s><s></s><div><div class="fx"></div><div class="cp"><div>Mesa<b>M1</b></div><div><i>T</i>Porto</div></div></div>');
- return(p,e,v)=>poe(c,{y:mix(-760,M?-40:-20,fora(tr(e*.7+p,.3,.85,t=>t))),r:-3+Math.sin(p*13)*8*(1-tr(p,.15,.9))+v*7,s:M?.92:1.1})},
+ return(p,e,v)=>poe(c,{o:M?tr(e*.7+p,.58,.72):1,y:mix(M?-190:-760,M?-40:-20,fora(M?tr(e*.7+p,.58,.95,t=>t):tr(e*.7+p,.3,.85,t=>t))),r:-3+Math.sin(p*13)*8*(1-tr(p,.15,.9))+v*7,s:M?.92:1.1})},
 
 /* as cartas do início voltam a sair do telemóvel, agora de trás de 2027 */
 fim(o){const L=[['jp_M2_110',-560,-215,-13],['en_me06_138',555,-225,12],['en_svp_85',-530,225,9],['en_sv08.5_161',545,235,-9],['cn_CSM2aC_153',-300,-385,-8],['en_me04_116',285,-390,7],['en_sv08.5_156',-290,440,-7],['jp_M1S_88',310,430,8]],Lm=[[-190,-490,-11],[200,-500,10],[-215,440,9],[215,450,-9],[0,-560,-3],[300,-300,8],[-300,-285,-8],[0,565,5]],cs=L.map(l=>carta(o,l[0],230));
@@ -707,6 +715,7 @@ mede();
 const cenas=qq('[data-c]').map(sec=>{const n=sec.dataset.c,f=CENAS[n](q('.obj',sec),sec);if(ESTATICO&&REPOUSO[n])sec.style.setProperty('--n',REPOUSO[n].length);return{sec,n,f,preso:sec.classList.contains('ato'),pronta:false}});
 const carrega=c=>{c.pronta=true;for(const e of qq('[data-i]',c.sec)){const n=e.dataset.i;e.style.backgroundImage=`url(${n[1]==='/'?arq(n):img(n)})`}};
 let alt=0;const poses=()=>{mede();alt=innerHeight;for(const c of cenas){const r=c.sec.getBoundingClientRect();c.t=r.top+scrollY;c.h=r.height}};
+const luzes=qq('.fundo-luz i'),sitio=c=>{const n=c.n;return M?[.5,['bolso','cat','fim','planos'].includes(n)?.5:.67]:[c.sec.classList.contains('meio')||n==='planos'?.5:n==='slabs'?.74:.71,.5]};
 const abre=q('.abre main'),cena=q('.cena'),txt=q('.abre .txt'),pe=q('.abre .pe'),ver=q('.ver'),logo=q('.abre .logo');
 let y=scrollY,vel=0,anda=false,ult=0;
 function passo(t){const dt=Math.min(50,t-ult||16);ult=t;const a=scrollY,ant=y;y=ESTATICO?a:y+(a-y)*(1-Math.exp(-dt/85));if(Math.abs(a-y)<.4)y=a;vel+=(lim((y-ant)/dt/3,-1,1)-vel)*(1-Math.exp(-dt/120));if(Math.abs(vel)<.002)vel=0;
@@ -715,6 +724,9 @@ function passo(t){const dt=Math.min(50,t-ult||16);ult=t;const a=scrollY,ant=y;y=
  for(const c of cenas){const d=c.t-y;if(d>alt*2.2||d+c.h<-alt*.6)continue;if(!c.pronta)carrega(c);if(d>alt*1.05&&c.ja)continue;c.ja=true;
   if(!c.preso){c.f();continue}
   let p=lim(-d/Math.max(1,c.h-alt)),e=lim(1-d/alt);if(ESTATICO){const r=REPOUSO[c.n];e=1;p=r[Math.min(r.length-1,Math.round(-d/alt)<0?0:Math.round(-d/alt))]}c.f(p,e,vel)}
+ // luz de fundo: cada cena puxa por ela na medida do que ocupa no ecrã
+ {const f=[0,0,0,0];let X=0,Y=0,S=0;for(const c of cenas){const w=s1(lim((Math.min(alt,c.t-y+c.h)-Math.max(0,c.t-y))/alt));if(!w)continue;const[a,b]=sitio(c);f[c.sec.dataset.g||0]+=w*(c.n==='planos'?.6:1);X+=a*w;Y+=b*w;S+=w}
+  if(S)luzes.forEach((l,i)=>{l.style.opacity=f[i]/Math.max(1,S);l.style.transform=`translate3d(${X/S*innerWidth}px,${Y/S*alt}px,0)`})}
  if(y!==a||vel)requestAnimationFrame(passo);else anda=false}
 const acorda=()=>{if(!anda){anda=true;ult=performance.now();requestAnimationFrame(passo)}};
 poses();acorda();addEventListener('scroll',acorda,{passive:true});
