@@ -88,7 +88,7 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .pe .ig:hover{background:var(--cyan)}
 
 @media(max-width:820px),(max-aspect-ratio:1/1){
- :root{--h:min(13vw,10svh);--T:calc(132px + 4svh + var(--h)*2);--L:calc(100svh - var(--T) - 112px); /* T = altura do texto, L = espaço livre até ao botão */
+ :root{--F:196px;--h:min(13vw,10svh);--T:calc(132px + 4svh + var(--h)*2);--L:calc(100svh - var(--T) - var(--F)); /* T = altura do texto, L = espaço livre até ao botão */
   --u:clamp(56px,calc(var(--L)/2.62),25vw);--x:50%;--y:calc(var(--T) + var(--L)*.5 - var(--u)*.25)}
  main{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));text-align:center}
  .logo{justify-content:center;text-align:left}.logo svg{height:36px}.logo b{font-size:20px}.logo span{font-size:10.5px}
@@ -98,10 +98,10 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  .txt,.pe{position:relative}
  .pe{flex-direction:column;gap:2px;margin-top:150px}
  .luz{background:radial-gradient(ellipse 95% 36% at 50% var(--y),rgba(108,92,255,.74),rgba(108,92,255,.22) 62%,transparent),radial-gradient(ellipse 80% 30% at 100% 0,rgba(255,79,216,.3),transparent)}
- .veu{background:linear-gradient(180deg,var(--bg) 6%,rgba(11,11,30,.84) 30%,rgba(11,11,30,0) 43%,rgba(11,11,30,0) 76%,rgba(11,11,30,.9) 88%,var(--bg))}
+ .veu{background:linear-gradient(180deg,var(--bg) 6%,rgba(11,11,30,.84) 30%,rgba(11,11,30,0) 43%,rgba(11,11,30,0) calc(100% - var(--F) - 70px),rgba(11,11,30,.88) calc(100% - var(--F) + 14px),var(--bg))}
  [data-f]{--x:50%!important}
- [data-f=mapa]{--m:min(calc(var(--L)/505),.92vw);--y:calc(var(--T) + var(--L)*.48)!important}
- [data-f=espiral] .veu{background:linear-gradient(180deg,rgba(11,11,30,.96) calc(165px + 31vw),rgba(11,11,30,0) calc(255px + 31vw),rgba(11,11,30,0) 72%,rgba(11,11,30,.92) 86%,var(--bg))}
+ [data-f=mapa]{--m:min(calc(var(--L)/545),.92vw);--y:calc(var(--T) + var(--L)*.48)!important}
+ [data-f=espiral] .veu{background:linear-gradient(180deg,rgba(11,11,30,.96) calc(165px + 31vw),rgba(11,11,30,0) calc(255px + 31vw),rgba(11,11,30,0) calc(100% - var(--F) - 90px),rgba(11,11,30,.92) calc(100% - var(--F) + 8px),var(--bg))}
 }
 /* ================= apresentação com scroll ================= */
 /* --k = 1 px do desenho: todas as cenas crescem com o ecrã */
@@ -352,6 +352,47 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
 .slb:is(.slm,.slz) .slb-g{min-width:29cqw;padding:0 2cqw;flex-direction:column;gap:1cqw}
 .slb:is(.slm,.slz) .slb-g strong{font-size:16cqw;line-height:.95}.slb-g em{font:700 4.1cqw/1.15 var(--body);text-align:center}
 
+/* "avisa-me quando abrirem" */
+.abre main{grid-template-columns:minmax(0,1fr)}
+.avisa{flex:0 0 100%;min-width:0;text-align:left}.avisa>*{max-width:460px}
+.avisa .q,.fim .dito .avisa .q{color:#fff;font:700 20px/1.25 Grotesk,sans-serif;margin-bottom:12px}
+.avisa .cx{display:flex;gap:6px;padding:6px;border-radius:18px;background:#1D1C46;box-shadow:inset 0 0 0 1.5px #8E8AD8}
+.avisa .cx:focus-within{box-shadow:inset 0 0 0 2px var(--cyan)}
+.avisa input{flex:1;min-width:0;height:48px;padding:0 14px;border:0;background:none;color:#fff;font:500 17px Inter,sans-serif;outline:0}
+.avisa input::placeholder{color:#B9B8DC;opacity:1}
+.avisa input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 40px #1D1C46;border-radius:12px}
+.avisa .cx button{flex:none;height:48px;padding:0 22px;border:0;border-radius:13px;background:var(--lime);color:var(--bg);font:700 17px Grotesk,sans-serif;cursor:pointer;transition:background .2s}
+.avisa .cx button:hover{background:#fff}.avisa[aria-busy=true] .cx button{opacity:.6}
+.avisa .nt,.fim .dito .avisa .nt{margin-top:10px;font-size:14px;line-height:1.45;color:#C9C8E6}
+.avisa .nt [role=status]:not(:empty)+span{display:none}
+.avisa.erro .cx{box-shadow:inset 0 0 0 2px var(--gold,#FFC857)}.avisa.erro [role=status]{color:#FFC857}
+.como{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.avisa.feito{display:grid;align-content:center}
+.avisa.feito .cx,.avisa.feito .nt{display:none}
+.avisa.feito .q{display:flex;align-items:center;gap:14px;margin:0;min-height:60px}
+.avisa.feito .q::before{content:"";flex:none;width:44px;height:44px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B1E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center/26px no-repeat;animation:certo .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes certo{from{transform:scale(0)}}
+.fim .avisa{text-align:center}.fim .dito .avisa>*{margin-inline:auto}.fim .avisa .cx{text-align:left}.fim .avisa.feito .q{justify-content:center}
+.fim h2{font-size:clamp(34px,calc(var(--k)*74),130px)}.fim .pe{margin-top:clamp(22px,calc(var(--k)*34),60px)}
+#dados{margin:auto;width:min(480px,calc(100vw - 32px));padding:28px;border:0;border-radius:24px;background:#1A1942;color:#fff;font-size:16px;line-height:1.55}
+#dados::backdrop{background:rgba(5,5,20,.72)}
+#dados h2{outline:0;font:700 24px/1.2 Grotesk,sans-serif;margin-bottom:14px}#dados p+p{margin-top:12px}
+#dados .fecha{display:block;margin-top:22px;min-height:48px;padding:0 24px;border:0;border-radius:13px;background:#fff;color:var(--bg);font:700 17px Grotesk,sans-serif;cursor:pointer}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ .avisa{width:100%;text-align:center}.avisa>*{margin-inline:auto;max-width:420px}.avisa .cx{text-align:left}
+ .abre .avisa .q{margin-bottom:10px;font-size:18px}.abre .avisa.feito .q{margin:0;text-align:left;justify-content:center}
+ .avisa .nt,.fim .dito .avisa .nt{margin-top:8px;font-size:13px}
+ .abre .pe{padding-bottom:58px}.ver{right:auto;left:calc(50% - 24px)}
+ .fim .pe{gap:10px;margin-top:3svh}.fim h2{font-size:min(9.6vw,5.6svh)}.fim h2 b{font-size:min(3.3em,32vw,17svh)}.fim .pe>a:last-child{min-height:40px}
+}
+@media(max-width:820px) and (max-height:600px){
+ :root{--F:160px}.abre .avisa:not(.feito) .q{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:820px) and (max-height:700px){
+ .fim .pe{flex-flow:row wrap;gap:6px 18px}.fim .pe .ig{width:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;font-size:0}.fim .pe .ig svg{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.avisa.feito .q::before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -366,8 +407,11 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
   <p>Um cardshow online de cartas Pokémon TCG, feito em Portugal. Cada vendedor tem a sua mesa, sem comissões.</p>
  </div>
  <div class="pe">
-  <a class="ig" href="https://www.instagram.com/virtualcardshowpt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
-  <a href="mailto:hello@virtualcardshow.pt">hello@virtualcardshow.pt</a>
+  <form class="avisa" novalidate>
+   <p class="q">Queres saber quando abrimos?</p>
+   <div class="cx"><input type="email" name="email" aria-label="O teu email" placeholder="O teu email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254"><button>Avisa-me</button></div>
+   <p class="nt"><span role="status"></span><span class="ok">Só um email, no dia da abertura. <button type="button" class="como">Como o usamos</button></span></p>
+  </form>
 
  </div>
  <a class="ver" href="#apresentacao"><span>Ver como funciona</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></i></a>
@@ -447,11 +491,20 @@ h1 .ano{color:var(--lime);letter-spacing:-.02em}
  <div class="obj" aria-hidden="true"></div></div></section>
 
 <section class="ato meio fim" data-c="fim" style="--n:2.4"><div class="palco"><div class="obj" aria-hidden="true"></div>
- <div class="dito"><h2>Coming soon <b>2027</b></h2><div class="pe">  <a class="ig" href="https://www.instagram.com/virtualcardshowpt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
+ <div class="dito"><h2>Coming soon <b>2027</b></h2><div class="pe">  <form class="avisa" novalidate>
+   <p class="q">Queres saber quando abrimos?</p>
+   <div class="cx"><input type="email" name="email" aria-label="O teu email" placeholder="O teu email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254"><button>Avisa-me</button></div>
+   <p class="nt"><span role="status"></span><span class="ok">Só um email, no dia da abertura. <button type="button" class="como">Como o usamos</button></span></p>
+  </form>
+  <a class="ig" href="https://www.instagram.com/virtualcardshowpt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
   <a href="mailto:hello@virtualcardshow.pt">hello@virtualcardshow.pt</a>
 </div></div></div></section>
 </div>
 
+<dialog id="dados" aria-labelledby="dados-t"><h2 id="dados-t" tabindex="-1" autofocus>Como usamos o teu email</h2>
+<p>Guardamos só o teu email, para te avisarmos no dia em que o Virtual Cardshow abrir. Não o mostramos nem o damos a ninguém, e apagamo-lo até 30 dias depois da abertura.</p>
+<p>Se quiseres sair da lista antes, escreve para <a href="mailto:hello@virtualcardshow.pt">hello@virtualcardshow.pt</a>.</p>
+<button type="button" class="fecha">Fechar</button></dialog>
 <script>
 {
 const CHAO='cn_CBB1C_709 cn_CBB5C_107 cn_CS4aC_152 cn_CSM2aC_153 cn_CSV3C_155 en_30th-c_18 en_30th_136 en_30th_150 en_me01_133 en_me01_183 en_me02.5_271 en_me03_121 en_me03_123 en_me04_116 en_me05_116 en_me05_117 en_me05_87 en_me05_90 en_me06_136 en_mep_108 en_mep_110 en_mep_37 en_mep_38 en_mep_39 en_sv03.5_168 en_sv03.5_170 en_sv03.5_198 en_sv03.5_199 en_sv07_143 en_sv07_148 en_sv08.5_144 en_sv08.5_146 en_sv08.5_149 en_sv08.5_150 en_sv08.5_153 en_sv08.5_155 en_sv08.5_161 en_sv09_184 en_svp_131 en_svp_44 en_svp_85 en_swsh11_186 en_swsh12.5_GG44 en_swsh12.5_GG69 en_swsh12.5_GG70 en_swshp_262 jp_M2_111 jp_M2a_246 jp_M6a_142 jp_M7_110 jp_M7_81 jp_MEM_18 jp_MEZ_20 jp_S10a_77 jp_S12a_183 jp_S12a_213 jp_SV11B_151 jp_SV11B_169 jp_SV11B_174 jp_SV11W_168 jp_SV11W_174 jp_SV2D_74 jp_SV3a_69 jp_SV4a_347'.split(' ');
@@ -703,7 +756,7 @@ dez(o){const c=cria(o,'cred','<s></s><s></s><div><div class="fx"></div><div clas
  return(p,e,v)=>poe(c,{o:M?tr(e*.7+p,.58,.72):tr(e*.7+p,.67,.72),y:mix(M?-190:-760,M?-40:-20,fora(tr(e*.7+p,M?.58:.67,M?.95:.98,t=>t))),r:-3+Math.sin(p*13)*8*(1-tr(p,.15,.9))+v*7,s:M?.92:1.1})},
 
 /* as cartas do início voltam a sair do telemóvel, agora de trás de 2027 */
-fim(o){const L=[['jp_M2_110',-560,-215,-13],['en_me06_138',555,-225,12],['en_svp_85',-530,225,9],['en_sv08.5_161',545,235,-9],['cn_CSM2aC_153',-300,-385,-8],['en_me04_116',285,-390,7],['en_sv08.5_156',-290,440,-7],['jp_M1S_88',310,430,8]],Lm=[[-190,-490,-11],[200,-500,10],[-215,440,9],[215,450,-9],[0,-560,-3],[300,-300,8],[-300,-285,-8],[0,565,5]],cs=L.map(l=>carta(o,l[0],230));
+fim(o){const L=[['jp_M2_110',-560,-215,-13],['en_me06_138',555,-225,12],['en_svp_85',-530,225,9],['en_sv08.5_161',545,235,-9],['cn_CSM2aC_153',-335,-440,-8],['en_me04_116',330,-445,7],['en_sv08.5_156',-300,455,-7],['jp_M1S_88',320,450,8]],Lm=[[-190,-490,-11],[200,-500,10],[-215,440,9],[215,450,-9],[0,-560,-3],[300,-300,8],[-300,-285,-8],[0,565,5]],cs=L.map(l=>carta(o,l[0],230));
  return(p,e)=>cs.forEach((c,i)=>{const[x,y,r]=M?Lm[i]:L[i].slice(1),t=tr(e*.35+p,.2+i*.03,.75+i*.03,fora);poe(c,de({s:.2,r:r*9,o:0},{x,y,r:r+Math.sin(p*5+i)*3,s:M?.74:.92},t));c.style.opacity=lim(t*3)})}
 };
 
@@ -735,6 +788,24 @@ addEventListener('resize',()=>{poses();acorda()});document.fonts?.ready.then(()=
 ver.onclick=e=>{e.preventDefault();q('#apresentacao').scrollIntoView({behavior:ESTATICO?'auto':'smooth'})};
 }
 
+}
+/* "avisa-me quando abrirem": guarda o email na base de dados, sem o mostrar a ninguém */
+{
+const PREVIA=false,URL_='https://plwzswvpurackrcgmhcy.supabase.co/rest/v1/rpc/avisar_abertura',CH='sb_publishable_wdqxdtY_FwUqQub7F059uA_6xBYAKi6';
+const fs=[...document.querySelectorAll('.avisa')],d=document.querySelector('#dados');
+const MAU='Confirma o email. Parece faltar alguma coisa.';
+fs.forEach((f,i)=>{const c=f.elements.email,s=f.querySelector('[role=status]');
+ const diz=t=>{f.classList.toggle('erro',!!t);s.textContent=t;t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid')};
+ c.oninput=()=>s.textContent&&diz('');
+ f.querySelector('.como').onclick=()=>d.showModal();
+ f.onsubmit=async e=>{e.preventDefault();if(f.ariaBusy==='true')return;const v=c.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){diz(v?MAU:'Escreve o teu email.');c.focus();return}
+  diz('');f.ariaBusy='true';let r='';
+  try{if(PREVIA){await new Promise(x=>setTimeout(x,500));r='ok'}else{const q=await fetch(URL_,{method:'POST',headers:{apikey:CH,'Content-Type':'application/json'},body:JSON.stringify({p_email:v,p_origem:i?'fim':'inicio'}),signal:AbortSignal.timeout?.(12000)});r=q.ok?await q.json():''}}catch{}
+  f.ariaBusy='false';
+  if(r==='ok'){fs.forEach(x=>{x.style.minHeight=x.offsetHeight+'px';x.classList.add('feito');const q=x.querySelector('.q');q.textContent='Combinado. Avisamos-te no dia em que abrirmos.'});const q=f.querySelector('.q');q.tabIndex=-1;q.style.outline='none';q.focus({preventScroll:true})}
+  else{diz(r==='invalido'?MAU:r==='espera'?'Houve muitos pedidos seguidos. Tenta daqui a uma hora.':'Não conseguimos guardar. Vê a ligação e tenta outra vez.')}}});
+d.onclick=e=>(e.target===d||e.target.matches('.fecha'))&&d.close();
 }
 </script>
 </body>
